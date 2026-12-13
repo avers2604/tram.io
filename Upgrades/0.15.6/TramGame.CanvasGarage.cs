@@ -1,0 +1,48 @@
+using UnityEngine;
+using UnityEngine.UI;
+using UiText=UnityEngine.UI.Text;
+namespace TramIO {
+ public sealed partial class TramGame {
+  Canvas garageCanvas; CanvasGroup garageFade; RectTransform garageSafe,garageHeader,garageRecordPanel,garageNav,garageOptions,garageFleet,garageArena;
+  UiText garageRecordText,garageModeText,garageName,garageInfo,garageArenaName,garageArenaRecord,garageLibraryText,garageSoundText,garageVibrationText,garageBonusText,garageStartText;
+  readonly Button[] garageNavButtons=new Button[3],garageOptionButtons=new Button[3];
+  readonly Button[] garageTramButtons=new Button[TramCatalog.Count];readonly UiText[] garageTramLabels=new UiText[TramCatalog.Count];
+  Button garagePrev,garageNext,garageArenaPrev,garageArenaNext,garageRandom,garageStartButton,garageModeButton;
+  RawImage garageArenaImage; Rect garageCanvasLastSafe;int garageCanvasLastW,garageCanvasLastH;float garageMenuAge,garagePreviewAge,garageRefreshAt;
+  bool GarageFront=>session!=null&&session.Mode==SessionMode.Garage&&!replayPanel&&!libraryPanel&&!mapEditor&&!atlasPanel&&!creativePanel;
+  bool GarageCanvasActive=>GarageFront&&garageCanvas&&garageCanvas.gameObject.activeSelf;
+  void SelectGarageTram(int id){if(id!=selected&&session.Select(id)){PlayerPrefs.SetInt("tram.selected",selected);PlayerPrefs.Save();RebuildPreview();}}
+  Button GarageSecondary(string name,Transform parent,string label,System.Action click,out UiText text){var b=HudButton(name,parent,label,click,out text);b.GetComponent<Image>().color=new Color(.91f,.90f,.98f);text.color=Accent;return b;}
+  void BuildGarageCanvas(){
+   if(!EnsureCanvasAssets())return;
+   var go=new GameObject("Garage UI",typeof(RectTransform),typeof(Canvas),typeof(GraphicRaycaster),typeof(CanvasGroup));go.transform.SetParent(transform,false);garageCanvas=go.GetComponent<Canvas>();garageCanvas.renderMode=RenderMode.ScreenSpaceOverlay;garageCanvas.sortingOrder=10;garageFade=go.GetComponent<CanvasGroup>();garageSafe=HudNode("Safe area",go.transform);
+   Color white=new Color(1,1,1,.95f);
+   garageHeader=HudNode("Header",garageSafe);var title=HudLabel("Title",garageHeader,"TRAM.IO",30,Ink);title.fontStyle=FontStyle.Bold;HudPlace(title.rectTransform,0,0,260,43);var subtitle=HudLabel("Subtitle",garageHeader,"Твой трамвай · твои территории",14,Subtle);HudPlace(subtitle.rectTransform,0,43,360,25);
+   garageRecordPanel=HudPanel("Personal record",garageSafe,white);garageRecordText=HudLabel("Record",garageRecordPanel,"",17,Ink);HudPlace(garageRecordText.rectTransform,12,0,180,52);garageModeButton=GarageSecondary("Mode",garageRecordPanel,"",()=>{mode=ExtendedRules.ModeFrom(((int)mode+1)%4);SaveCreative();garageRefreshAt=0;},out garageModeText);
+   garageNav=HudNode("Navigation",garageSafe);garageNavButtons[0]=GarageSecondary("Atlas",garageNav,"Атлас",OpenAtlas,out _);garageNavButtons[1]=GarageSecondary("Maps",garageNav,"Мои карты",OpenArenaLibrary,out garageLibraryText);garageNavButtons[2]=GarageSecondary("Settings",garageNav,"Настройки",()=>{creativePanel=true;},out _);
+   garageOptions=HudNode("Quick options",garageSafe);garageOptionButtons[0]=GarageSecondary("Sound",garageOptions,"",()=>{soundEnabled=!soundEnabled;SaveFeedbackOptions();garageRefreshAt=0;},out garageSoundText);garageOptionButtons[1]=GarageSecondary("Vibration",garageOptions,"",()=>{vibrationEnabled=!vibrationEnabled;SaveFeedbackOptions();garageRefreshAt=0;},out garageVibrationText);garageOptionButtons[2]=GarageSecondary("Bonuses",garageOptions,"",()=>{bonusesEnabled=!bonusesEnabled;SaveMatchOptions();garageRefreshAt=0;},out garageBonusText);foreach(var b in garageOptionButtons)b.GetComponentInChildren<UiText>().fontSize=13;
+   garageFleet=HudPanel("Tram selection",garageSafe,white);garageName=HudLabel("Name",garageFleet,"",24,Ink,TextAnchor.MiddleCenter);garageName.fontStyle=FontStyle.Bold;garageInfo=HudLabel("Info",garageFleet,"",14,Subtle,TextAnchor.MiddleCenter);garagePrev=GarageSecondary("Previous",garageFleet,"‹",()=>{ChangeSelection(-1);garageRefreshAt=0;},out _);garageNext=GarageSecondary("Next",garageFleet,"›",()=>{ChangeSelection(1);garageRefreshAt=0;},out _);
+   for(int i=0;i<garageTramButtons.Length;i++){int id=i+1;garageTramButtons[i]=GarageSecondary("Tram "+id,garageFleet,id.ToString(),()=>{SelectGarageTram(id);garageRefreshAt=0;},out garageTramLabels[i]);}
+   garageArena=HudPanel("Arena",garageSafe,white);garageArenaPrev=GarageSecondary("Previous arena",garageArena,"‹",()=>{CycleArena(-1);garageRefreshAt=0;},out _);garageArenaNext=GarageSecondary("Next arena",garageArena,"›",()=>{CycleArena(1);garageRefreshAt=0;},out _);garageRandom=GarageSecondary("Random arena",garageArena,"↻",()=>{UseBuiltIn();arenaShape=MatchVariation.OtherArena(arenaShape,Random.Range(0,int.MaxValue));RefreshArenaPreview();SaveMatchOptions();garageRefreshAt=0;},out _);
+   var thumb=HudNode("Silhouette",garageArena);HudPlace(thumb,48,8,48,48);garageArenaImage=thumb.gameObject.AddComponent<RawImage>();garageArenaImage.raycastTarget=false;garageArenaName=HudLabel("Arena name",garageArena,"",16,Ink);garageArenaRecord=HudLabel("Arena record",garageArena,"",13,Subtle);
+   garageStartButton=HudButton("Start match",garageSafe,"Играть",BeginMatch,out garageStartText);garageCanvasLastW=0;
+  }
+  static void GarageRow(Button[] buttons,float width,float height){float step=(width+6)/buttons.Length;for(int i=0;i<buttons.Length;i++)HudPlace((RectTransform)buttons[i].transform,i*step,0,step-6,height);}
+  void LayoutGarageCanvas(Rect safe){float scale=LayoutScale(safe),w=safe.width/scale,h=safe.height/scale;garageCanvas.scaleFactor=scale;garageSafe.anchorMin=new Vector2(safe.xMin/Screen.width,safe.yMin/Screen.height);garageSafe.anchorMax=new Vector2(safe.xMax/Screen.width,safe.yMax/Screen.height);garageSafe.offsetMin=garageSafe.offsetMax=Vector2.zero;var p=new GarageLayout(w,h);
+   HudPlace(garageHeader,p.Header);HudPlace(garageRecordPanel,p.Record);HudPlace((RectTransform)garageModeButton.transform,p.Record.Width-184,6,176,40);HudPlace(garageNav,p.Navigation);GarageRow(garageNavButtons,p.Navigation.Width,40);HudPlace(garageOptions,p.Options);GarageRow(garageOptionButtons,p.Options.Width,40);HudPlace(garageFleet,p.Fleet);HudPlace(garageName.rectTransform,54,4,p.Fleet.Width-108,32);HudPlace(garageInfo.rectTransform,54,36,p.Fleet.Width-108,23);HudPlace((RectTransform)garagePrev.transform,8,8,42,45);HudPlace((RectTransform)garageNext.transform,p.Fleet.Width-50,8,42,45);
+   float step=40,first=(p.Fleet.Width-step*garageTramButtons.Length)/2;for(int i=0;i<garageTramButtons.Length;i++)HudPlace((RectTransform)garageTramButtons[i].transform,first+i*step,65,34,32);
+   HudPlace(garageArena,p.Arena);HudPlace((RectTransform)garageArenaPrev.transform,5,11,38,42);HudPlace((RectTransform)garageArenaNext.transform,p.Arena.Width-43,11,38,42);HudPlace((RectTransform)garageRandom.transform,p.Arena.Width-86,11,38,42);HudPlace(garageArenaName.rectTransform,104,4,p.Arena.Width-196,30);HudPlace(garageArenaRecord.rectTransform,104,33,p.Arena.Width-196,24);HudPlace((RectTransform)garageStartButton.transform,p.Start);
+  }
+  void TickGarageCanvas(){
+   if(!GarageFront){if(garageCanvas)HudVisible(garageCanvas,false);return;}if(hudUnavailable)return;if(!garageCanvas){BuildGarageCanvas();if(!garageCanvas)return;garageMenuAge=0;garageRefreshAt=0;}
+   bool wasActive=garageCanvas.gameObject.activeSelf;HudVisible(garageCanvas,true);if(!wasActive){garageMenuAge=0;garageRefreshAt=0;}garageMenuAge+=Mathf.Min(.1f,Time.unscaledDeltaTime);garageFade.alpha=GarageMotion.Opacity(garageMenuAge);garageFade.interactable=garageFade.alpha>=.5f;
+   var safe=SafeScreen();if(safe.width<=0||safe.height<=0||Screen.width<=0||Screen.height<=0)return;if(safe!=garageCanvasLastSafe||Screen.width!=garageCanvasLastW||Screen.height!=garageCanvasLastH){LayoutGarageCanvas(safe);garageCanvasLastSafe=safe;garageCanvasLastW=Screen.width;garageCanvasLastH=Screen.height;}
+   if(Time.unscaledTime<garageRefreshAt)return;garageRefreshAt=Time.unscaledTime+.1f;
+   HudSet(garageRecordText,$"Рекорд: {record:F1}%");HudSet(garageModeText,ModeLabel());HudSet(garageLibraryText,$"Мои карты · {library.maps.Count}");HudSet(garageSoundText,soundEnabled?"Звук: вкл.":"Звук: выкл.");HudSet(garageVibrationText,vibrationEnabled?"Вибрация: вкл.":"Вибрация: выкл.");HudSet(garageBonusText,bonusesEnabled?"Бонусы: вкл.":"Бонусы: выкл.");
+   var spec=TramCatalog.Get(selected);HudSet(garageName,GarageSession.DisplayName(selected));HudSet(garageInfo,$"{spec.Sections} {(spec.Sections==1?"секция":"секции")} · {selected} из {TramCatalog.Count}");for(int i=0;i<garageTramButtons.Length;i++){bool chosen=i+1==selected;garageTramButtons[i].GetComponent<Image>().color=chosen?Accent:new Color(.91f,.90f,.98f);garageTramLabels[i].color=chosen?Color.white:Accent;}
+   if(!arenaPreview)RefreshArenaPreview();garageArenaImage.texture=arenaPreview;HudSet(garageArenaName,ActiveArenaName());HudSet(garageArenaRecord,$"Рекорд: {PlayerPrefs.GetFloat(ArenaRecordKey(),0):F1}%");HudSet(garageStartText,Observer?"Наблюдать":mode==PlayMode.Endless?"Бесконечная игра":timedMode?"Последний рейс":"Играть");
+  }
+  void TickGaragePresentation(){if(!garageRoot)return;bool visible=GarageFront;if(garageRoot.activeSelf!=visible)garageRoot.SetActive(visible);if(!visible||!previewPivot||!Application.isFocused)return;float dt=Mathf.Min(.1f,Time.unscaledDeltaTime);garagePreviewAge+=dt;previewPivot.localScale=Vector3.one*GarageMotion.Scale(garagePreviewAge);previewPivot.Rotate(Vector3.up,22f*dt,Space.World);}
+  void DisposeGarageCanvas(){if(garageCanvas){garageCanvas.gameObject.SetActive(false);Destroy(garageCanvas.gameObject);}}
+ }
+}
