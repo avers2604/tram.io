@@ -1,0 +1,26 @@
+name: Export pinned recovery snapshot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/recovery-snapshot.yml'
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7a044ad56b003681e91ea0e20bba6a0098b5d333
+          persist-credentials: false
+      - name: Export pinned source tree
+        run: git archive --format=zip --prefix=tram.io-7a044ad56b003681e91ea0e20bba6a0098b5d333/ -o recovery-snapshot.zip HEAD Upgrades
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tramio-recovery-snapshot
+          path: recovery-snapshot.zip
+          retention-days: 7
+          if-no-files-found: error
