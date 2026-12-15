@@ -3,7 +3,7 @@
 import argparse,json,subprocess,sys
 from pathlib import Path
 # Explicit arguments preserve the individual historical scripts' interfaces.
-NO_ROOT=('verify_android.py','verify_device.py','verify_arenas.py','verify_atlas_view.py','verify_contours.py','verify_counts.py','verify_custom_arenas.py','verify_generated.py','verify_gestures.py','verify_replay_model.py','verify_respawn.py','verify_simultaneous.py','verify_wheel_motion.py','test_check_apk.sh','test_source_checks.py')
+NO_ROOT=('verify_android.py','verify_device.py','verify_signing.py','verify_arenas.py','verify_atlas_view.py','verify_contours.py','verify_counts.py','verify_custom_arenas.py','verify_generated.py','verify_gestures.py','verify_replay_model.py','verify_respawn.py','verify_simultaneous.py','verify_wheel_motion.py','test_check_apk.sh','test_source_checks.py')
 WITH_ROOT=('audit_project.py','verify_appearance.py','verify_bots.py','verify_camera.py','verify_countries.py','verify_dependencies.py','verify_diagnostics.py','verify_editor.py','verify_energy.py','verify_extra.py','verify_extras.py','verify_garage.py','verify_geometry.py','verify_input.py','verify_jobs.py','verify_layout.py','verify_memory.py','verify_motion.py','verify_panels.py','verify_quality.py','verify_relief.py','verify_replay3d.py','verify_timeline.py','verify_topdown.py','verify_typography.py','test_release_gate.py')
 PLAN=tuple(sorted([(x,False) for x in NO_ROOT]+[(x,True) for x in WITH_ROOT]))
 def verify(root,plan=PLAN,timeout=120):
