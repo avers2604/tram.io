@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "path": "Assets/TramIO/Core/CountryMasks.cs",
+      "git_blob_sha1": "774f36d77001cecaf0d0c005ec2ddda674be4dab",
+      "origin": "Natural Earth lowres, public domain; exact input release not recorded"
+    },
+    {
+      "path": "Assets/TramIO/Core/AtlasCountries.cs",
+      "git_blob_sha1": "f4d7eee84ad5bc3942309d41e867dfaac3512745",
+      "origin": "Natural Earth lowres, public domain; exact input release not recorded"
+    },
+    {
+      "path": "Docs/World_Shapes.png",
+      "git_blob_sha1": "97b44716d1e4bf9f74e0c7958c5ee750280a78b1",
+      "origin": "Project documentation illustration; original generation provenance not independently verified"
+    },
+    {
+      "path": "Assets/TramIO/Resources/Audio/bell.wav",
+      "git_blob_sha1": "b91e99970dd6a363db0a52ccae0b22bf48dd044c",
+      "origin": "Procedural synthesis: Tools/generate_audio.py"
+    },
+    {
+      "path": "Assets/TramIO/Resources/Audio/capture.wav",
+      "git_blob_sha1": "87022d32bdcbbadb944d9a6ffb1858154bd27276",
+      "origin": "Procedural synthesis: Tools/generate_audio.py"
+    },
+    {
+      "path": "Assets/TramIO/Resources/Audio/loss.wav",
+      "git_blob_sha1": "543da990160143d98c3adc242823abd5e2ec516c",
+      "origin": "Procedural synthesis: Tools/generate_audio.py"
+    },
+    {
+      "path": "Assets/TramIO/Resources/Audio/pickup.wav",
+      "git_blob_sha1": "fa5015871db8638702b9f6702fa369fe3cabab18",
+      "origin": "Procedural synthesis: Tools/generate_audio.py"
+    },
+    {
+      "path": "Assets/TramIO/Resources/Audio/rolling.wav",
+      "git_blob_sha1": "b7446a29a67d2ec6b3d7935df04a0f0c2e573d97",
+      "origin": "Procedural synthesis: Tools/generate_audio.py"
+    },
+    {
+      "path": "Assets/TramIO/Resources/Audio/win.wav",
+      "git_blob_sha1": "6ac6cbdd55b56c211cf51b71a1535285ee81fa13",
+      "origin": "Procedural synthesis: Tools/generate_audio.py"
+    }
+  ]
+}

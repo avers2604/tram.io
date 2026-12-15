@@ -11,6 +11,7 @@ if [[ ! "$target" =~ ^[0-9]+$ ]] || (( target < 35 )); then
   echo "Expected target SDK >=35, got: $target" >&2; exit 1
 fi
 python3 Tools/check_native.py "$apk"
+python3 Tools/check_notices.py "$PWD" --apk "$apk"
 "$ZIPALIGN" -c -P 16 -v 4 "$apk"
 "$APKSIGNER" verify --verbose --print-certs "$apk"
 echo 'Static candidate checks passed. Approved signer and device tests are still required.'

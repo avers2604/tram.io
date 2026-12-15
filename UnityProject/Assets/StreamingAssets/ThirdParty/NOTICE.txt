@@ -1,0 +1,14 @@
+Tram.io — third-party notices
+
+Board.cs: territory capture adapted from BodhiProtocol/paper-io (MIT).
+https://github.com/BodhiProtocol/paper-io
+CloneBotSteering.cs: directional weighting adapted from BlocklyIO, via stevenjoezhang/paper.io (MIT).
+https://github.com/stevenjoezhang/paper.io
+Full MIT notices accompany this file.
+
+CountryMasks.cs and AtlasCountries.cs: derived from Natural Earth low-resolution map data (public domain).
+https://www.naturalearthdata.com/about/terms-of-use/
+Game silhouettes and grid data are not authoritative geographic or political boundaries.
+
+Clipper2 is a separate historical editor experiment, not part of this game's approved runtime package list.
+Unity engine and Unity packages remain subject to their own terms. This file is not a complete list of notices for an as-yet-unresolved Unity package graph.
