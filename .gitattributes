@@ -1,0 +1,6 @@
+# Preserve byte-exact upstream licenses, generated map data and historical vendor blobs.
+UnityProject/ThirdParty/*-MIT.txt -text
+UnityProject/Assets/StreamingAssets/ThirdParty/*.txt -text
+UnityProject/Assets/TramIO/Core/CountryMasks.cs -text
+UnityProject/Assets/TramIO/Core/AtlasCountries.cs -text
+Upgrades/0.18.1/vendor/** -text
