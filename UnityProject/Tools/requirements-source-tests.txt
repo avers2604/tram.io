@@ -1,0 +1,4 @@
+# Source verification only; not included in Android runtime.
+numpy==2.3.5
+scipy==1.17.0
+shapely==2.1.2

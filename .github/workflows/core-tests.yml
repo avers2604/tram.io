@@ -39,9 +39,14 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Install pinned source-test dependencies
+        working-directory: UnityProject
+        run: |
+          python3 -m venv "$RUNNER_TEMP/tramio-python"
+          "$RUNNER_TEMP/tramio-python/bin/python" -m pip install -r Tools/requirements-source-tests.txt
       - name: Run existing source checks
         working-directory: UnityProject
-        run: python3 Tools/run_source_checks.py . --report "${{ runner.temp }}/source-checks.json"
+        run: '"$RUNNER_TEMP/tramio-python/bin/python" Tools/run_source_checks.py . --report "${{ runner.temp }}/source-checks.json"'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
