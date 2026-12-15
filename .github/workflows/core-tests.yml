@@ -1,0 +1,51 @@
+name: Tram.io core and source tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'UnityProject/**'
+      - '.github/workflows/core-tests.yml'
+  pull_request:
+    paths:
+      - 'UnityProject/**'
+      - '.github/workflows/core-tests.yml'
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+        with:
+          dotnet-version: '8.0.x'
+      - name: Compile C# 9 and run core NUnit tests
+        run: dotnet test UnityProject/Tools/CoreTests/TramIO.CoreTests.csproj --configuration Release --logger "console;verbosity=normal" --logger "trx;LogFileName=core.trx" --results-directory "${{ runner.temp }}/tramio-core"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: core-test-results
+          path: ${{ runner.temp }}/tramio-core
+          if-no-files-found: warn
+          retention-days: 7
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Run existing source checks
+        working-directory: UnityProject
+        run: python3 Tools/run_source_checks.py . --report "${{ runner.temp }}/source-checks.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: source-check-results
+          path: ${{ runner.temp }}/source-checks.json
+          if-no-files-found: warn
+          retention-days: 7
