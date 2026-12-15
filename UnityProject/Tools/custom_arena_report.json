@@ -1,0 +1,31 @@
+{
+  "square": {
+    "result": "None",
+    "cells": 6400,
+    "sha256": "ec7d44f0f5477b0a99cfa5f01c24af250ae85f2f36322e5fcaaf2101711c0577"
+  },
+  "empty": {
+    "result": "TooSmall",
+    "cells": 0,
+    "sha256": "4cf9816ed1062189ff0c8d427fba5e912cc68fc9af76cf7f08fd255977de3b33"
+  },
+  "island": {
+    "result": "Disconnected",
+    "cells": 6401,
+    "sha256": "45dbd8578113b728abf4635fbb6268f1d1da61b20c2118b758b7495e726f5339"
+  },
+  "comb": {
+    "result": "NoStarts",
+    "cells": 8076,
+    "sha256": "590f2b19e725a99afbc9854ff4be0ea41117702033878e02a3265ba212cd4895"
+  },
+  "hole": {
+    "result": "None",
+    "cells": 6144,
+    "sha256": "a8dcf455f1fba9428beaeab3f06c19533d20fc333e99397b9c33b7d98497d2a3"
+  },
+  "fit": {
+    "cells": 2552,
+    "result": "None"
+  }
+}

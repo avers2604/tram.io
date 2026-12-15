@@ -1,0 +1,6 @@
+{
+  "seeds_checked": 515,
+  "min_cells": 3864,
+  "max_cells": 4020,
+  "method": "independent Python model; no Unity execution"
+}

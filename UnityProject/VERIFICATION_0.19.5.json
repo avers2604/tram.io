@@ -1,0 +1,253 @@
+{
+  "restored_version": "0.18.6",
+  "integration_stage": "0.19.5",
+  "restored_patch_count": 35,
+  "passed": 40,
+  "failed": 0,
+  "unittest_cases": 96,
+  "execution": "individual scripts executed on restored source; combined invocation stopped by environment time limit",
+  "unity_compiled": false,
+  "android_tested": false,
+  "checks": [
+    {
+      "name": "audit_project.py",
+      "status": "passed",
+      "unittest_cases": null,
+      "log_sha256": "c39c6e10ffca555b7ecea549c98b2f46baf3e393b04a7d591c183a1026af429b"
+    },
+    {
+      "name": "test_check_apk.sh",
+      "status": "passed",
+      "unittest_cases": null,
+      "log_sha256": "0344c35542404c7fa45b0a749097f6c88406d6cb58476952dd37368d6da65225"
+    },
+    {
+      "name": "test_release_gate.py",
+      "status": "passed",
+      "unittest_cases": 6,
+      "log_sha256": "219c85850b7b01aa30d0b005f2aa1bc8ed2f9a6c1134d2dfac6da1941d772b84"
+    },
+    {
+      "name": "test_source_checks.py",
+      "status": "passed",
+      "unittest_cases": 4,
+      "log_sha256": "31e9abf7e1c70cab2e01d69506be56cf2dc69c854cc66e6ae2ceca0a0d5b66a1"
+    },
+    {
+      "name": "verify_android.py",
+      "status": "passed",
+      "unittest_cases": 5,
+      "log_sha256": "0f7e4b97443e54aca647179972594d13bb587afcbf151fab8228148587ea844a"
+    },
+    {
+      "name": "verify_appearance.py",
+      "status": "passed",
+      "unittest_cases": 4,
+      "log_sha256": "03e2ce7efb78ca7222db4c9a68781f9953dd3bd674b491cc52a8a4986d74e6f4"
+    },
+    {
+      "name": "verify_arenas.py",
+      "status": "passed",
+      "unittest_cases": null,
+      "log_sha256": "8aad35a973c1b59e7d04d0e444a6e4b7d6a9b549593e48ec382182d961dac89e"
+    },
+    {
+      "name": "verify_atlas_view.py",
+      "status": "passed",
+      "unittest_cases": null,
+      "log_sha256": "b2b8d8ca6047c384cf296a9566edb1856bf4721556f3821a7fd0191741932f17"
+    },
+    {
+      "name": "verify_bots.py",
+      "status": "passed",
+      "unittest_cases": 4,
+      "log_sha256": "bcd10fd748bbddacf6965d2c9713a382b0b362dd03fc3853dd34a0d09e05f82c"
+    },
+    {
+      "name": "verify_camera.py",
+      "status": "passed",
+      "unittest_cases": 4,
+      "log_sha256": "d20d2953cab735d14b85f353390c66da1cbfd4ee983a7059d05184c9814195bf"
+    },
+    {
+      "name": "verify_contours.py",
+      "status": "passed",
+      "unittest_cases": null,
+      "log_sha256": "5fa7c17b0d0bdf2471616d99a70130cb80275479aa70b7335b32dc37747e6a16"
+    },
+    {
+      "name": "verify_countries.py",
+      "status": "passed",
+      "unittest_cases": 5,
+      "log_sha256": "c1dffb70dba98c39f6d3160dd8d69611f73e43edb30cec9880171bd2fc48adf8"
+    },
+    {
+      "name": "verify_counts.py",
+      "status": "passed",
+      "unittest_cases": null,
+      "log_sha256": "d6108504464640f8ab219396e8c3ee9e93d19372226de29a3c475bfa7d538bad"
+    },
+    {
+      "name": "verify_custom_arenas.py",
+      "status": "passed",
+      "unittest_cases": null,
+      "log_sha256": "a4cbec22cc513852af804fa4502dea2084d326ba25b696c980f5e81b9e661422"
+    },
+    {
+      "name": "verify_dependencies.py",
+      "status": "passed",
+      "unittest_cases": 4,
+      "log_sha256": "feabb4add9e2ca3374e538560634d1ec97dc4f4ce89aab12f3d726e36ea9b2f6"
+    },
+    {
+      "name": "verify_diagnostics.py",
+      "status": "passed",
+      "unittest_cases": 4,
+      "log_sha256": "652295db86ebe4e3670afbf60170669e03593244866d0e1d2c30987c8d7a249e"
+    },
+    {
+      "name": "verify_editor.py",
+      "status": "passed",
+      "unittest_cases": 3,
+      "log_sha256": "e19e86343fe7ad5cbfcc1f5c6855458cc698e8fdefa4d66f13c567b4230c5d00"
+    },
+    {
+      "name": "verify_energy.py",
+      "status": "passed",
+      "unittest_cases": 3,
+      "log_sha256": "edb4e2159c923ea45a32656078835cdf531c3d7b414c670dd786978875cb0678"
+    },
+    {
+      "name": "verify_extra.py",
+      "status": "passed",
+      "unittest_cases": null,
+      "log_sha256": "4aa3e9419e3a90e32ab8554eb73f30bb3eb3fcf335bf839f02ebe05a164a4353"
+    },
+    {
+      "name": "verify_extras.py",
+      "status": "passed",
+      "unittest_cases": 4,
+      "log_sha256": "0292b91377e3f5de5fc72b83a91ddacbecbc2c226b761793f9b4babe85f7ad63"
+    },
+    {
+      "name": "verify_garage.py",
+      "status": "passed",
+      "unittest_cases": 3,
+      "log_sha256": "3200542573931ef098d81f3b23262ec545df76f8421db8b9211c97d61e61839d"
+    },
+    {
+      "name": "verify_generated.py",
+      "status": "passed",
+      "unittest_cases": null,
+      "log_sha256": "86d9e33f24d76b25f3a3c8081bc8998c79e1d688c9a8c6ff852de62bf83c32bc"
+    },
+    {
+      "name": "verify_geometry.py",
+      "status": "passed",
+      "unittest_cases": 2,
+      "log_sha256": "70cdf9369b87c978f49a4e5d5927e5f3db48e097745ec3792ab51b89cca76c4d"
+    },
+    {
+      "name": "verify_gestures.py",
+      "status": "passed",
+      "unittest_cases": null,
+      "log_sha256": "9c0b2b67f5c81a480d2a396a06f13c92148bef37ff54e5327133f4d9fb77493b"
+    },
+    {
+      "name": "verify_input.py",
+      "status": "passed",
+      "unittest_cases": 4,
+      "log_sha256": "79f67ba8a97920a34cec119dace8230172188faa3db2533e13a06374aeb2ef49"
+    },
+    {
+      "name": "verify_jobs.py",
+      "status": "passed",
+      "unittest_cases": 3,
+      "log_sha256": "0079369c7aa86711d240d7e07c9a391159279bbd4d573b0f43e917e55a7d5f0b"
+    },
+    {
+      "name": "verify_layout.py",
+      "status": "passed",
+      "unittest_cases": 2,
+      "log_sha256": "8f12198e21df7ec59a68c5f8caed709cb5b99a872f69c1820607ee1c56f0aa18"
+    },
+    {
+      "name": "verify_memory.py",
+      "status": "passed",
+      "unittest_cases": 3,
+      "log_sha256": "110e2e521980a401180290e9bea845f2d2cef716d78dc310dff8f1279b8d3b3d"
+    },
+    {
+      "name": "verify_motion.py",
+      "status": "passed",
+      "unittest_cases": 3,
+      "log_sha256": "52ef83b0fa11a3a8185d04a8be40806b4f1f0213bf862e61abef4d0902929a0d"
+    },
+    {
+      "name": "verify_panels.py",
+      "status": "passed",
+      "unittest_cases": 3,
+      "log_sha256": "3bd43e1a0ffec9d494a6228cb440cca7e30f232cf60a41553f8eb87538a8d2a8"
+    },
+    {
+      "name": "verify_quality.py",
+      "status": "passed",
+      "unittest_cases": 5,
+      "log_sha256": "0f7e4b97443e54aca647179972594d13bb587afcbf151fab8228148587ea844a"
+    },
+    {
+      "name": "verify_relief.py",
+      "status": "passed",
+      "unittest_cases": 3,
+      "log_sha256": "2218c299168762d71f72c453ea64ee108657a42d6b617a4b524e33ce522f47be"
+    },
+    {
+      "name": "verify_replay3d.py",
+      "status": "passed",
+      "unittest_cases": 3,
+      "log_sha256": "1c4ae311b1f65257ea3123e4c99bd1aaf976b99d50983d56bbdf0d9c0227c9d6"
+    },
+    {
+      "name": "verify_replay_model.py",
+      "status": "passed",
+      "unittest_cases": null,
+      "log_sha256": "52047cb5c521f4502cbb9e8df0e69c3af91a9fc9560c9e73a83da2115b9b1523"
+    },
+    {
+      "name": "verify_respawn.py",
+      "status": "passed",
+      "unittest_cases": null,
+      "log_sha256": "06593d9b5febef481f48e14ee0987493358c33e90f9763b8a5b15fca48f8efb4"
+    },
+    {
+      "name": "verify_simultaneous.py",
+      "status": "passed",
+      "unittest_cases": null,
+      "log_sha256": "171b058cb2ac2042ee1c8b6e70e8b9399b211980841e5ac423932f2a46a30d91"
+    },
+    {
+      "name": "verify_timeline.py",
+      "status": "passed",
+      "unittest_cases": 4,
+      "log_sha256": "583e2621f8c4ced08d26f83058529458e06740a6f0a6d83ecd40f57d485851e3"
+    },
+    {
+      "name": "verify_topdown.py",
+      "status": "passed",
+      "unittest_cases": 4,
+      "log_sha256": "e0e7b585f1b84fef9e8a2206a1cddec2f7c1696cdd819b23551a8a9bc10fbfb8"
+    },
+    {
+      "name": "verify_typography.py",
+      "status": "passed",
+      "unittest_cases": 4,
+      "log_sha256": "0e02c9ca76e74c70b310872fe0942fa697581d9fadd59fa54daaabdb1b329fbc"
+    },
+    {
+      "name": "verify_wheel_motion.py",
+      "status": "passed",
+      "unittest_cases": null,
+      "log_sha256": "4dd115117613743d2585506a0a688a143914ea272e16504c501e522e143400e7"
+    }
+  ]
+}

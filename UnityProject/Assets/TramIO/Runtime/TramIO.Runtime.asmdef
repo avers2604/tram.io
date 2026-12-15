@@ -1,0 +1,9 @@
+{
+  "name": "TramIO.Runtime",
+  "rootNamespace": "TramIO",
+  "references": [
+    "TramIO.Core",
+    "UnityEngine.UI",
+    "Unity.RenderPipelines.Universal.Runtime"
+  ]
+}

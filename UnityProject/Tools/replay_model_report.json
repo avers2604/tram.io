@@ -1,0 +1,7 @@
+{
+  "valid_cell_values": 50,
+  "capacity": 1201,
+  "recorded_seconds_nominal": 300,
+  "max_bytes": 11138110,
+  "method": "independent Python reference only; Unity and C# tests not executed"
+}

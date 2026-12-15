@@ -1,0 +1,7 @@
+{
+  "scope": "independent reference only; Unity and C# not executed",
+  "collision_permutations": 3840,
+  "capture_permutations": 480,
+  "explicit_scenarios": 4,
+  "passed": true
+}
