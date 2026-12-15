@@ -11,7 +11,8 @@ set -euo pipefail
 : "${TRAMIO_KEY_PASSWORD:?Supply key password locally via environment}"
 : "${TRAMIO_RELEASE_CERT_SHA256:?Set independently verified release certificate SHA-256}"
 [[ "$TRAMIO_RELEASE_CERT_SHA256" =~ ^[0-9a-fA-F]{64}$ ]] || { echo 'Invalid certificate SHA-256 pin' >&2; exit 1; }
-candidate=$(python3 -c 'import sys; from pathlib import Path; print(Path(sys.argv[1]).resolve())' "${1:-UnityProject/Builds/TramIO-arm64.apk}")
+root=$(cd "$(dirname "$0")/.." && pwd)
+candidate=$(python3 -c 'import sys; from pathlib import Path; print(Path(sys.argv[1]).resolve())' "${1:-$root/Builds/TramIO-arm64.apk}")
 keystore=$(python3 -c 'import sys; from pathlib import Path; print(Path(sys.argv[1]).resolve())' "$TRAMIO_RELEASE_KEYSTORE")
 cd "$(dirname "$0")/.."
 test -f "$candidate" && test -s "$candidate" && test -f "$keystore"
@@ -27,6 +28,6 @@ signed="$stage/TramIO-arm64.apk"
 "$APKSIGNER" sign --ks "$keystore" --ks-key-alias "$TRAMIO_RELEASE_ALIAS" --ks-pass env:TRAMIO_KS_PASSWORD --key-pass env:TRAMIO_KEY_PASSWORD --v4-signing-enabled false --out "$signed" "$candidate"
 test -f "$signed" && test -s "$signed"
 bash Tools/check_release.sh "$signed"
-python3 Tools/verify_release_signer.py "$signed"
+python3 Tools/check_release_signer.py "$signed"
 mv -f -- "$signed" "$final"
 echo 'Signed candidate promoted. Device acceptance is still required.'

@@ -1,7 +1,7 @@
 """Regression checks for the release signer policy, using mock SDK tools."""
 import os,subprocess,tempfile,unittest
 from pathlib import Path
-from verify_release_signer import certificate_matches
+from check_release_signer import certificate_matches
 PIN='a'*64
 OTHER='b'*64
 class SigningTests(unittest.TestCase):
@@ -21,7 +21,7 @@ class SigningTests(unittest.TestCase):
   for mode in ('good','wrong','failed','empty','missing-pin'):
    with self.subTest(mode=mode), tempfile.TemporaryDirectory() as d:
     p=Path(d);(p/'Tools').mkdir();(p/'Builds/Release').mkdir(parents=True)
-    for name in ('sign_release.sh','verify_release_signer.py'):
+    for name in ('sign_release.sh','check_release_signer.py'):
      shutil.copyfile(source/name,p/'Tools'/name)
     (p/'Tools/check_release.sh').write_text('#!/bin/bash\nset -eu\ntest -s "$1"\n')
     candidate=p/'Builds/TramIO-arm64.apk';candidate.write_text('candidate fixture')
