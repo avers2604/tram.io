@@ -1,0 +1,72 @@
+name: Unity RC editor tests (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tramio-unity-rc
+  cancel-in-progress: false
+jobs:
+  unity-tests:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Require authorized Unity credentials
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        run: |
+          set +x
+          if [[ -z "$UNITY_EMAIL" || -z "$UNITY_PASSWORD" ]] || [[ -z "$UNITY_LICENSE" && -z "$UNITY_SERIAL" ]]; then
+            echo 'Unity credentials not configured. See GameCI activation instructions.' >&2
+            exit 1
+          fi
+      - name: Run real Unity EditMode and PlayMode tests
+        uses: game-ci/unity-test-runner@bc6f9fd0366fedf9f18b938c5e7a8e9d9714269a
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        with:
+          unityVersion: 6000.0.87f1
+          cliVersion: v0.1.82
+          projectPath: UnityProject
+          testMode: all
+          coverageEnabled: false
+          artifactsPath: unity-rc-results
+          githubToken: ''
+      - name: Check resolved packages and real test results
+        run: |
+          python3 UnityProject/Tools/audit_dependencies.py UnityProject --strict
+          python3 UnityProject/Tools/check_notices.py UnityProject
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys,xml.etree.ElementTree as ET
+          sys.path.insert(0,'UnityProject/Tools')
+          from rc_preflight import passed_count
+          reports=[]
+          names=set()
+          for p in Path('unity-rc-results').rglob('*.xml'):
+              root=ET.parse(p).getroot()
+              if root.tag!='test-run':continue
+              passed_count(p);reports.append(p)
+              names.update(c.get('fullname','') for c in root.iter('test-case') if c.get('result')=='Passed')
+          if len(reports)<2 or not any('BoardTests.' in n for n in names) or not any('SceneCameraLeaseTests.' in n for n in names):
+              raise SystemExit('Missing successful core or PlayMode test evidence')
+          print('Unity reports:',len(reports))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: unity-rc-evidence
+          path: |
+            unity-rc-results/**/*.xml
+            UnityProject/Packages/packages-lock.json
+          retention-days: 7
+          if-no-files-found: error
