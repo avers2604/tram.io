@@ -1,6 +1,10 @@
-name: Unity RC editor tests (manual)
+name: Unity RC editor tests
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/unity-rc-tests.yml'
 permissions:
   contents: read
 concurrency:
