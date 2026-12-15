@@ -3,7 +3,7 @@ using UnityEngine;
 namespace TramIO {
  public sealed partial class TramGame {
   GarageSession session;
-  GameObject matchRoot,garageRoot; Transform previewPivot; Light sun;
+  GameObject matchRoot,garageRoot; Transform previewPivot; Light sun; SceneCameraLease cameraLease;
   readonly List<Material> worldMaterials=new List<Material>();
   Material garageMaterial;
   Texture2D cardTexture,buttonTexture,secondaryTexture;
@@ -11,7 +11,7 @@ namespace TramIO {
   static readonly Color Ink=new Color(.13f,.12f,.24f), Subtle=new Color(.32f,.33f,.44f), Accent=new Color(.38f,.23f,.75f);
   readonly List<Rider> leaderboard=new List<Rider>(6);
   void SetupEnvironment(){
-   cam=Camera.main;if(!cam){var go=new GameObject("Camera");go.tag="MainCamera";cam=go.AddComponent<Camera>();}
+   cameraLease=new SceneCameraLease(Camera.main);cam=cameraLease.View;
    cam.orthographic=true;cam.allowMSAA=true;cam.clearFlags=CameraClearFlags.SolidColor;
    sun=new GameObject("Sun").AddComponent<Light>();sun.type=LightType.Directional;sun.intensity=1.25f;sun.color=new Color(1f,.96f,.90f);sun.transform.rotation=Quaternion.Euler(55,-32,0);sun.shadows=LightShadows.Soft;sun.shadowStrength=.72f;RenderSettings.sun=sun;RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Flat;RenderSettings.ambientLight=new Color(.68f,.71f,.77f);
   }
@@ -19,7 +19,7 @@ namespace TramIO {
   Material WorldMat(Color c){var m=Mat(c);worldMaterials.Add(m);return m;}
   void ResetInput(){ResetSteering();}
   void DisposeMatch(){
-   recording=null;recordedAppearance=null;recordedPalette=null;ClearFeedback();
+   recording=null;recordedAppearance=null;recordedPalette=null;hudMeterBoard=null;ClearFeedback();
    if(matchRoot){matchRoot.SetActive(false);Destroy(matchRoot);}matchRoot=null;
    DisposeBonusResources();if(mesh)Destroy(mesh);mesh=null;if(map)Destroy(map);map=null;
    foreach(var m in worldMaterials)if(m)Destroy(m);worldMaterials.Clear();
@@ -97,6 +97,6 @@ namespace TramIO {
    if(GUI.Button(new Rect(x+16,y+183,width-32,52),result?"Играть снова":"Продолжить",primary)){if(result)BeginMatch();else ResumeGame();}
    if(GUI.Button(new Rect(x+16,y+247,width-32,52),"В гараж",secondary))ShowGarage();
   }
-  void OnDestroy(){ResetInput();DisposeDiagnostics();RestoreQuality();DisposeCanvasEditor();DisposeCanvasExtras();DisposeCanvasPanels();DisposeGarageCanvas();DisposeCanvasHud();DisposeAtlas();CloseReplay();if(draftTexture)Destroy(draftTexture);DisposeGarage();DisposeMatch();if(sun)Destroy(sun.gameObject);if(arenaPreview)Destroy(arenaPreview);if(cardTexture)Destroy(cardTexture);if(buttonTexture)Destroy(buttonTexture);if(secondaryTexture)Destroy(secondaryTexture);}
+  void OnDestroy(){ResetInput();DisposeDiagnostics();RestoreQuality();DisposeCanvasEditor();DisposeCanvasExtras();DisposeCanvasPanels();DisposeGarageCanvas();DisposeCanvasHud();DisposeAtlas();CloseReplay();if(draftTexture)Destroy(draftTexture);DisposeGarage();DisposeMatch();cameraLease?.Dispose();cameraLease=null;cam=null;if(sun)Destroy(sun.gameObject);if(arenaPreview)Destroy(arenaPreview);if(cardTexture)Destroy(cardTexture);if(buttonTexture)Destroy(buttonTexture);if(secondaryTexture)Destroy(secondaryTexture);}
  }
 }

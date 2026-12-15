@@ -1,0 +1,9 @@
+{
+  "name": "TramIO.PlayModeTests",
+  "references": [
+    "TramIO.Runtime"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

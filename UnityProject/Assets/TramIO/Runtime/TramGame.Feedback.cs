@@ -17,7 +17,7 @@ namespace TramIO {
    if(GUI.Button(new Rect(w*.5f+4,163,(w-48)*.5f,35),vibrationEnabled?"Вибрация: вкл.":"Вибрация: выкл.",secondary)){vibrationEnabled=!vibrationEnabled;SaveFeedbackOptions();}
   }
   void InitFeedback(){
-   if(FindFirstObjectByType<AudioListener>()==null)cam.gameObject.AddComponent<AudioListener>();
+   cameraLease.EnsureAudioListener();
    var go=new GameObject("Local sound");go.transform.SetParent(matchRoot.transform,false);
    motor=go.AddComponent<AudioSource>();motor.playOnAwake=false;motor.loop=true;motor.spatialBlend=0;motor.volume=.16f;
    oneShot=go.AddComponent<AudioSource>();oneShot.playOnAwake=false;oneShot.spatialBlend=0;oneShot.volume=.65f;
