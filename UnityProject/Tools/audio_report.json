@@ -1,0 +1,32 @@
+{
+  "bell.wav": {
+    "duration_s": 0.65,
+    "peak": 0.6194,
+    "sha256": "92670c24ac15797077ca20d88758397d34475edabeb6035364f2d03647c6c52d"
+  },
+  "capture.wav": {
+    "duration_s": 0.55,
+    "peak": 0.4464,
+    "sha256": "3c87b74d8274a6f71cb51d7c00585ef57b6fd8e45edc9489e919a70382a58794"
+  },
+  "loss.wav": {
+    "duration_s": 0.75,
+    "peak": 0.4764,
+    "sha256": "4a1eaaf98b4da85db3a5612a2f04a672182181009c40e52414f45808449f759c"
+  },
+  "pickup.wav": {
+    "duration_s": 0.45,
+    "peak": 0.4438,
+    "sha256": "87bbe0a6cf520b09dddb64a5b74bc521f3d2a9cc9e997afef953440a544bba83"
+  },
+  "rolling.wav": {
+    "duration_s": 2.0,
+    "peak": 0.3526,
+    "sha256": "ca2625f9f18df425e48037218d0c1128c138aa9125cb9842ba3d4ba2f87aa494"
+  },
+  "win.wav": {
+    "duration_s": 1.05,
+    "peak": 0.3998,
+    "sha256": "5e4887ba1b7b623a9699c708d3eb06c12ef35bae5dde0b9131f52d9d7450bdd4"
+  }
+}

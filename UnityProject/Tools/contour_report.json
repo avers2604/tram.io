@@ -1,0 +1,8 @@
+{
+  "masks": 16,
+  "polygon_variants_checked": 34,
+  "disjoint_mask_pairs": 81,
+  "shared_edge_checks": 256,
+  "status": "pass",
+  "scope": "independent Python model, not Unity or C#"
+}
