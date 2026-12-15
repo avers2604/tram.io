@@ -13,4 +13,4 @@ fi
 python3 Tools/check_native.py "$apk"
 "$ZIPALIGN" -c -P 16 -v 4 "$apk"
 "$APKSIGNER" verify --verbose --print-certs "$apk"
-echo 'Static release checks passed. Device tests are still required.'
+echo 'Static candidate checks passed. Approved signer and device tests are still required.'

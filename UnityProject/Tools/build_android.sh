@@ -15,4 +15,4 @@ test -f "$staged" && test -s "$staged" || exit 1
 bash Tools/check_release.sh "$staged"
 test ! -d Builds/TramIO-arm64.apk
 mv -f -- "$staged" Builds/TramIO-arm64.apk
-echo "Validated APK promoted to Builds/TramIO-arm64.apk"
+echo "Statically checked candidate promoted to Builds/TramIO-arm64.apk; signing and device acceptance still required."

@@ -17,3 +17,6 @@
 !.env.example
 __pycache__/
 *.pyc
+*.p12
+*.pfx
+*.pk8
