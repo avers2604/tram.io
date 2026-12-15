@@ -46,11 +46,20 @@ namespace TramIO {
   readonly CollisionBatch captureCuts=new CollisionBatch(6);
   int[] claims;
   public CollisionBatch CaptureTogether(int[] ids,int count){
+   // Validate the entire batch before clearing results or touching the board.
+   if(count<0||count>6)throw new ArgumentOutOfRangeException(nameof(count));
+   if(count>0&&ids==null)throw new ArgumentNullException(nameof(ids));
+   if(count>0&&count>ids.Length)throw new ArgumentOutOfRangeException(nameof(count));
+   int participants=0;
+   for(int k=0;k<count;k++){
+    int id=ids[k];if(id<=0||id>6)throw new ArgumentOutOfRangeException(nameof(ids));
+    int bit=1<<id;if((participants&bit)!=0)throw new ArgumentException("Duplicate closing participant",nameof(ids));participants|=bit;
+   }
    captureCuts.Clear();if(count==0)return captureCuts;
    if(count==1){foreach(int victim in Capture(ids[0]))captureCuts.Mark(victim,ids[0]);return captureCuts;}
    if(claims==null)claims=new int[owner.Length];else Array.Clear(claims,0,claims.Length);
    for(int k=0;k<count;k++){
-    int id=ids[k];if(id<=0||id>6)throw new ArgumentOutOfRangeException(nameof(ids));
+    int id=ids[k];
     if(stamp==int.MaxValue){Array.Clear(visited,0,visited.Length);stamp=0;}stamp++;
     int read=0,write=0;
     void Enqueue(int x,int y){if(!Inside(x,y))return;int i=I(x,y);if(owner[i]==id||trail[i]==id||visited[i]==stamp)return;visited[i]=stamp;queue[write++]=i;}
